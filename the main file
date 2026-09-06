@@ -1,0 +1,82 @@
+--peeep poooooooo
+-- key binds
+-- n
+--l
+-- change this if you want the digstuing comeback bind is P
+local disgustingpig = false
+-- change if you want THAT one bind is K
+local rustguy = false
+local TextChatService = game:GetService("TextChatService")
+local Channel =TextChatService:WaitForChild("TextChannels"):WaitForChild("RBXGeneral")
+--quick comeback keybinds
+local UserInputService = game:GetService("UserInputService")
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+
+
+    if input.UserInputType == Enum.UserInputType.Keyboard then
+        if input.KeyCode == Enum.KeyCode.L then
+            TextChatService.TextChannels.RBXGeneral:SendAsync("kno wut u r but what am i?")
+        end
+        if input.KeyCode == Enum.KeyCode.N then -- i dont like this one
+            TextChatService.TextChannels.RBXGeneral:SendAsync("yeah im exploiting... but you were MEAN!!😭😭")
+        end
+        if disgustingpig then
+            if input.KeyCode == Enum.KeyCode.P then -- haha cuz like you're a dirty pig
+                TextChatService.TextChannels.RBXGeneral:SendAsync("buddy my room's silverfish and black mold would kill softies like you.. but i have hard hands... softie... i bet you dont even have fully growing mushrooms of black mold in your closet...")
+            end
+        end
+        if rustguy then
+            if input.KeyCode == Enum.KeyCode.K then -- that one rust clip
+                TextChatService.TextChannels.RBXGeneral:SendAsync("worthless sub !")
+                wait(2)
+                TextChatService.TextChannels.RBXGeneral:SendAsync("worthless sub !")
+                wait(1)
+                TextChatService.TextChannels.RBXGeneral:SendAsync("thats right")
+                wait(2)
+                TextChatService.TextChannels.RBXGeneral:SendAsync("tell me about your  fever")
+                wait(1.5)
+                TextChatService.TextChannels.RBXGeneral:SendAsync("you have a  fever")
+            
+                -- there was also something here but ehhh
+                wait(5)
+                TextChatService.TextChannels.RBXGeneral:SendAsync("im not upset")
+                wait(2.9)
+                TextChatService.TextChannels.RBXGeneral:SendAsync(" utilizing a series of abritrary irrational emotional reactions in reponse to nebulous external stimuli")
+            
+                -- uhhh there used to be smth here but it tagged and uhh couldnt figure out a workaround
+                wait(2.6)
+                TextChatService.TextChannels.RBXGeneral:SendAsync("thats right you're not smart or educated. you're low to me")
+            end
+        end
+    end
+end)
+if not rustguy then
+    local UserInputService = game:GetService("UserInputService")
+    UserInputService.InputBegan:Connect(function(input, gameProcessed)
+        if gameProcessed then return end
+        if input.UserInputType == Enum.UserInputType.Keyboard then
+            if input.KeyCode == Enum.KeyCode.K then
+                game:GetService("StarterGui"):SetCore("SendNotification", {
+                    Title = "hey hey stupid",
+                    Text = "hey retard you toggled it off remember?",
+                    Duration = 5
+                })
+        end
+    end;
+end)
+if not disgustingpig then
+    local UserInputService = game:GetService("UserInputService")
+    UserInputService.InputBegan:Connect(function(input, gameProcessed)
+        if gameProcessed then return end
+        if input.UserInputType == Enum.UserInputType.Keyboard then
+            if input.KeyCode == Enum.KeyCode.P then
+                game:GetService("StarterGui"):SetCore("SendNotification", {
+                    Title = "hey hey stupid",
+                    Text = "hey retard you toggled this off",
+                    Duration = 5
+                })
+            end
+        end
+    end)
+end end
