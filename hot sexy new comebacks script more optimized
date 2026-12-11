@@ -1,0 +1,58 @@
+local toggles = {
+  reallyweird_line = true,
+  rust = true
+}
+local isVoicelining = false
+local comebacks = {
+    knowuare = {
+        ["Keybind"] = Enum.KeyCode.L,
+        [0] = "know what you are but what am i?",
+    },
+  reallyweird_line = {
+    ["Keybind"] = Enum.KeyCode.P,
+    [0] = "buddy my room's silverfish and black mold would kill softies like you.. but i have hard hands... softie... i bet you dont even have fully growing mushrooms of black mold in your closet..."
+  },
+  rust = {
+    ["Keybind"] = Enum.KeyCode.K,
+    [0] = "worthless sub !",
+    [2] = "worthless sub !",
+    [1] = "thats right",
+    [2] = "tell me about your fever",
+    [1.5] = "you have a fever",
+    [5] = "im not upset",
+    [2.9] = "utilizing a series of abritrary irrational emotional reactions in reponse to nebulous external stimuli",
+    [2.6] = "thats right you're not smart or educated. you're low to me"
+  },
+  imexploiting = {
+    Keybind = Enum.KeyCode.N,
+    [0] = "yeah im exploiting... but you were MEAN!!😭😭"
+  }
+}
+
+local UserInputService
+local TextChatService
+do
+  local Service = game.GetService
+  UserInputService = Service(game, "UserInputService")
+  TextChatService = Service(game, "TextChatService")
+end
+
+local RBXGeneral = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+if RBXGeneral == nil then return end
+
+UserInputService.InputBegan:Connect(function(input, busy)
+    if busy then return end
+    --print("imma talk")
+    for i,comeback in comebacks do
+        if toggles[i] == false then continue end
+        if comeback["Keybind"] == input.KeyCode then
+            for wait, line in comeback do
+                if typeof(line) ~= "string" then
+                    return
+                end
+                RBXGeneral:SendAsync(line)
+                task.wait(tonumber(wait))
+            end 
+        end
+    end
+end)
